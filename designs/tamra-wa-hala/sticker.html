@@ -6,6 +6,7 @@
 <style>
 @font-face{font-family:Marhey;src:url(fonts/Marhey-VF.ttf);font-weight:300 700}
 @font-face{font-family:Messiri;src:url(fonts/ElMessiri-VF.ttf);font-weight:400 700}
+@font-face{font-family:Alexandria;src:url(fonts/Alexandria-VF.ttf);font-weight:100 900}
 @font-face{font-family:Tajawal;src:url(fonts/Tajawal-500.ttf);font-weight:500}
 @font-face{font-family:Tajawal;src:url(fonts/Tajawal-700.ttf);font-weight:700}
 @font-face{font-family:Tajawal;src:url(fonts/Tajawal-800.ttf);font-weight:800}
@@ -58,7 +59,7 @@ svg{display:block}
   <textPath href="#arcTop" startOffset="50%" text-anchor="middle">حلويات التمر الفاخرة</textPath>
 </text>
 <text font-family="Messiri" font-weight="600" font-size="30" fill="url(#gold)">
-  <textPath href="#arcBot" startOffset="50%" text-anchor="middle" >صُنعت بحبٍّ وإتقان</textPath>
+  <textPath href="#arcBot" startOffset="50%" text-anchor="middle" >تمرة وحلا</textPath>
 </text>
 <g id="ringDots" fill="url(#gold)"></g>
 
@@ -76,17 +77,11 @@ svg{display:block}
 <!-- product -->
 <image href="dates.png" x="330" y="150" width="540" height="265.5" filter="url(#soft)"/>
 
-<!-- wordmark -->
-<g filter="url(#emboss)">
-  <text class="mark" x="600" y="528" text-anchor="middle" font-size="146" fill="url(#brownText)">تمرة وحلا</text>
-</g>
-
-<!-- tagline with ornaments -->
-<g id="tag">
-  <line x1="330" y1="644" x2="440" y2="644" stroke="#c9973f" stroke-width="2"/>
-  <line x1="760" y1="644" x2="870" y2="644" stroke="#c9973f" stroke-width="2"/>
-  <path d="M440 644 l8 -6 l8 6 l-8 6z M744 644 l8 -6 l8 6 l-8 6z" fill="#c9973f"/>
-  <text x="600" y="656" text-anchor="middle" font-family="Messiri" font-weight="600" font-size="36" fill="#8a5a22">حلا يُصنع بحب</text>
+<!-- logo lockup -->
+<g id="lockup">
+  <g id="m"></g>
+  <text id="w" x="0" y="0" text-anchor="start" font-family="Alexandria" font-weight="500" font-size="116" fill="#5a2e15">تمرة وحلا</text>
+  <text id="sub" x="0" y="0" text-anchor="start" font-family="Alexandria" font-weight="400" font-size="40" fill="#a06a2c">تمر وحلويات</text>
 </g>
 
 <!-- date fields -->
@@ -109,7 +104,7 @@ svg{display:block}
 <!-- bottom emblem: small palm -->
 <g id="palm" transform="translate(600 1000)"></g>
 </svg>
-
+<script src="mark.js"></script>
 <script>
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
@@ -154,18 +149,24 @@ for(const cy of[736,852]){
   for(const x of[432,628]){const t=el('text',{x,y:cy+24,'text-anchor':'middle',stroke:'none'},sl);t.textContent='/'}
 }
 
-// bottom palm emblem
+// bottom emblem: small version of the logo mark
 const p=document.getElementById('palm');
-el('path',{d:'M-6 0 Q -2 -36 -1 -66 L 3 -66 Q 3 -36 6 0Z',fill:'#7a4a1e'},p);
-const crown=[[-46,-52],[-40,-74],[-18,-88],[18,-88],[40,-74],[46,-52]];
-for(const[x,y]of crown){
-  el('path',{d:`M1 -68 Q ${x*0.55} ${-68+(y+68)*1.6-14} ${x} ${y}`,fill:'none',stroke:'#b8862f','stroke-width':5,'stroke-linecap':'round'},p);
-}
-[[-7,-58],[7,-58],[0,-54]].forEach(([cx,cy])=>el('ellipse',{cx,cy,rx:4.5,ry:6,fill:'#5a2e15'},p));
-el('line',{x1:-150,y1:0,x2:-30,y2:0,stroke:'#c9973f','stroke-width':2},p);
-el('line',{x1:30,y1:0,x2:150,y2:0,stroke:'#c9973f','stroke-width':2},p);
-el('path',{d:'M-30 0 Q 0 -8 30 0',fill:'none',stroke:'#c9973f','stroke-width':2},p);
-el('circle',{cx:-156,cy:0,r:3.5,fill:'#c9973f'},p);el('circle',{cx:156,cy:0,r:3.5,fill:'#c9973f'},p);
+const mk=document.createElementNS(NS,'g');mk.setAttribute('transform','translate(-22 -78) scale(0.37)');p.appendChild(mk);drawMark(mk,'#b07a36');
+el('line',{x1:-150,y1:-40,x2:-44,y2:-40,stroke:'#c9973f','stroke-width':2},p);
+el('line',{x1:44,y1:-40,x2:150,y2:-40,stroke:'#c9973f','stroke-width':2},p);
+el('circle',{cx:-156,cy:-40,r:3.5,fill:'#c9973f'},p);el('circle',{cx:156,cy:-40,r:3.5,fill:'#c9973f'},p);
+
+// logo lockup layout
+drawMark(document.getElementById('m'),'#b07a36');
+document.fonts.ready.then(()=>{
+  const w=document.getElementById('w'),sb=document.getElementById('sub');
+  const W0=w.getBBox().width;
+  for(let k=1;k<9;k++){const t='ـ'.repeat(k),txt=k=>`ت${k}م${k}ر  و${k}ح${k}ل${k}و${k}ي${k}ات`;sb.textContent=txt(t);if(sb.getBBox().width>W0*0.98){sb.textContent=txt('ـ'.repeat(k-1));break}}
+  const sc=1.08,markW=120*sc,markH=190*sc,gap=44,W=Math.max(W0,sb.getBBox().width),total=W+gap+markW,left=600-total/2,top=438;
+  document.getElementById('m').setAttribute('transform',`translate(${left} ${top}) scale(${sc})`);
+  w.setAttribute('x',left+total);w.setAttribute('y',top+118);
+  sb.setAttribute('x',left+total);sb.setAttribute('y',top+190);
+});
 </script>
 </body>
 </html>

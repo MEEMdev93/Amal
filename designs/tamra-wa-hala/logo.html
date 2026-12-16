@@ -1,41 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شعار تمرة وحلا</title>
 <style>
-@font-face{font-family:Marhey;src:url(fonts/Marhey-VF.ttf);font-weight:300 700}
-@font-face{font-family:Messiri;src:url(fonts/ElMessiri-VF.ttf);font-weight:400 700}
+@font-face{font-family:Alexandria;src:url(fonts/Alexandria-VF.ttf);font-weight:100 900}
 html,body{margin:0;background:transparent}svg{display:block}
 </style></head><body>
-<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#f0d48a"/><stop offset=".4" stop-color="#c9973f"/><stop offset=".65" stop-color="#e9c878"/><stop offset="1" stop-color="#a8772b"/>
-  </linearGradient>
-  <linearGradient id="brown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset="1" stop-color="#3a1a0a"/></linearGradient>
-</defs>
-<rect id="bg" width="1200" height="900" fill="none"/>
-<!-- emblem: arch + palm + date -->
-<g transform="translate(600 300)">
-  <path d="M-120 60 L-120 -40 A120 120 0 0 1 120 -40 L120 60" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
-  <path d="M-102 60 L-102 -38 A102 102 0 0 1 102 -38 L102 60" fill="none" stroke="#c9973f" stroke-width="2" opacity=".7"/>
-  <g id="palm" transform="translate(0 60) scale(1.75)"></g>
-  <line x1="-170" y1="60" x2="170" y2="60" stroke="#c9973f" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="-182" cy="60" r="5" fill="#c9973f"/><circle cx="182" cy="60" r="5" fill="#c9973f"/>
-</g>
-<text x="600" y="600" text-anchor="middle" font-family="Marhey" font-weight="700" font-size="200" fill="url(#brown)">تمرة وحلا</text>
-<g transform="translate(600 735)">
-  <line x1="-340" y1="0" x2="-200" y2="0" stroke="#c9973f" stroke-width="2.5"/>
-  <line x1="200" y1="0" x2="340" y2="0" stroke="#c9973f" stroke-width="2.5"/>
-  <path d="M-200 0 l10 -7 l10 7 l-10 7z M180 0 l10 -7 l10 7 l-10 7z" fill="#c9973f"/>
-  <text y="15" text-anchor="middle" font-family="Messiri" font-weight="600" font-size="46" fill="#8a5a22">حلا يُصنع بحب</text>
-</g>
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="700" fill="none"/>
+<g id="m"></g>
+<text id="w" x="0" y="370" text-anchor="start" font-family="Alexandria" font-weight="400" font-size="150" fill="#c48f4e">تمرة وحلا</text>
+<text id="sub" x="0" y="480" text-anchor="start" font-family="Alexandria" font-weight="400" font-size="54" fill="#c48f4e">تـمـر وحـلـويـات</text>
 </svg>
-<script>
-const NS='http://www.w3.org/2000/svg';
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
-const p=document.getElementById('palm');
-el('path',{d:'M-6 0 Q -2 -36 -1 -66 L 3 -66 Q 3 -36 6 0Z',fill:'#7a4a1e'},p);
-for(let k=0;k<5;k++)el('line',{x1:-4,y1:-10-k*11,x2:4,y2:-14-k*11,stroke:'#fffaf0','stroke-width':1.3},p);
-for(const[x,y]of[[-46,-52],[-40,-74],[-18,-88],[18,-88],[40,-74],[46,-52]])
-  el('path',{d:`M1 -68 Q ${x*0.55} ${-68+(y+68)*1.6-14} ${x} ${y}`,fill:'none',stroke:'#c9973f','stroke-width':5,'stroke-linecap':'round'},p);
-[[-7,-58],[7,-58],[0,-54]].forEach(([cx,cy])=>el('ellipse',{cx,cy,rx:4.5,ry:6,fill:'#5a2e15'},p));
-</script></body></html>
+<script src="mark.js"></script>
+<script>document.fonts.ready.then(()=>{const w0=document.getElementById('w').getBBox().width,sb0=document.getElementById('sub');for(let k=1;k<9;k++){const tt='ـ'.repeat(k);sb0.textContent=`ت${tt}م${tt}ر  و${tt}ح${tt}ل${tt}و${tt}ي${tt}ات`;if(sb0.getBBox().width>w0*0.98){const t2='ـ'.repeat(k-1);sb0.textContent=`ت${t2}م${t2}ر  و${t2}ح${t2}ل${t2}و${t2}ي${t2}ات`;break}}const w=document.getElementById('w'),sb=document.getElementById('sub');const W=Math.max(w.getBBox().width,sb.getBBox().width),markW=120*1.7,gap=60,total=W+gap+markW,left=(1200-total)/2;w.setAttribute('x',left+total);sb.setAttribute('x',left+total);document.getElementById('m').setAttribute('transform',`translate(${left} 190) scale(1.7)`);});drawMark(document.getElementById('m'),'#c48f4e');</script>
+</body></html>

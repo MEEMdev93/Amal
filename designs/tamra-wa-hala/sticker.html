@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ستيكر تمرة وحلا</title>
+<style>
+@font-face{font-family:Marhey;src:url(fonts/Marhey-VF.ttf);font-weight:300 700}
+@font-face{font-family:Messiri;src:url(fonts/ElMessiri-VF.ttf);font-weight:400 700}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-500.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-700.ttf);font-weight:700}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-800.ttf);font-weight:800}
+html,body{margin:0;background:transparent}
+svg{display:block}
+.mark{font-family:Marhey;font-weight:700}
+</style>
+</head>
+<body>
+<svg id="s" width="1200" height="1200" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f3dc9b"/><stop offset=".35" stop-color="#c9973f"/>
+    <stop offset=".6" stop-color="#f1d58e"/><stop offset="1" stop-color="#a8772b"/>
+  </linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f3dc9b"/><stop offset=".5" stop-color="#c9973f"/><stop offset="1" stop-color="#9c6c24"/>
+  </linearGradient>
+  <radialGradient id="ring" cx=".5" cy=".42" r=".6">
+    <stop offset="0" stop-color="#6b3b20"/><stop offset=".85" stop-color="#43220f"/><stop offset="1" stop-color="#2f170a"/>
+  </radialGradient>
+  <radialGradient id="cream" cx=".5" cy=".35" r=".7">
+    <stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#f8eedb"/><stop offset="1" stop-color="#efdfc2"/>
+  </radialGradient>
+  <linearGradient id="brownText" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5a2e15"/><stop offset="1" stop-color="#3a1a0a"/>
+  </linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5a3015" flood-opacity=".28"/>
+  </filter>
+  <filter id="emboss"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#2a1205" flood-opacity=".35"/></filter>
+  <pattern id="lattice" width="46" height="46" patternUnits="userSpaceOnUse">
+    <path d="M23 3 L43 23 L23 43 L3 23Z" fill="none" stroke="#c9973f" stroke-width="1" opacity=".13"/>
+    <circle cx="23" cy="23" r="2" fill="#c9973f" opacity=".12"/>
+  </pattern>
+  <radialGradient id="halo"><stop offset="0" stop-color="#e8c47c" stop-opacity=".55"/><stop offset="1" stop-color="#e8c47c" stop-opacity="0"/></radialGradient>
+  <path id="arcTop" d="M 62 600 A 538 538 0 0 1 1138 600"/>
+  <path id="arcBot" d="M 38 600 A 562 562 0 0 0 1162 600"/>
+  <clipPath id="inner"><circle cx="600" cy="600" r="505"/></clipPath>
+</defs>
+
+<!-- outer ring -->
+<circle cx="600" cy="600" r="596" fill="url(#ring)"/>
+<circle cx="600" cy="600" r="584" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<circle cx="600" cy="600" r="574" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+<circle cx="600" cy="600" r="520" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+
+<!-- ring text -->
+<text font-family="Messiri" font-weight="600" font-size="34" fill="url(#gold)" letter-spacing="1">
+  <textPath href="#arcTop" startOffset="50%" text-anchor="middle">حلويات التمر الفاخرة</textPath>
+</text>
+<text font-family="Messiri" font-weight="600" font-size="30" fill="url(#gold)">
+  <textPath href="#arcBot" startOffset="50%" text-anchor="middle" >صُنعت بحبٍّ وإتقان</textPath>
+</text>
+<g id="ringDots" fill="url(#gold)"></g>
+
+<!-- inner disk -->
+<circle cx="600" cy="600" r="510" fill="url(#cream)"/>
+<g clip-path="url(#inner)">
+  <rect x="90" y="90" width="1020" height="1020" fill="url(#lattice)"/>
+  <!-- warm halo behind product -->
+  <ellipse cx="600" cy="300" rx="360" ry="190" fill="url(#halo)"/>
+  <g id="fronds"></g>
+</g>
+<circle cx="600" cy="600" r="510" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<circle cx="600" cy="600" r="497" fill="none" stroke="#c9973f" stroke-width="1" opacity=".6"/>
+
+<!-- product -->
+<image href="dates.png" x="330" y="150" width="540" height="265.5" filter="url(#soft)"/>
+
+<!-- wordmark -->
+<g filter="url(#emboss)">
+  <text class="mark" x="600" y="528" text-anchor="middle" font-size="146" fill="url(#brownText)">تمرة وحلا</text>
+</g>
+
+<!-- tagline with ornaments -->
+<g id="tag">
+  <line x1="330" y1="644" x2="440" y2="644" stroke="#c9973f" stroke-width="2"/>
+  <line x1="760" y1="644" x2="870" y2="644" stroke="#c9973f" stroke-width="2"/>
+  <path d="M440 644 l8 -6 l8 6 l-8 6z M744 644 l8 -6 l8 6 l-8 6z" fill="#c9973f"/>
+  <text x="600" y="656" text-anchor="middle" font-family="Messiri" font-weight="600" font-size="36" fill="#8a5a22">حلا يُصنع بحب</text>
+</g>
+
+<!-- date fields -->
+<g font-family="Tajawal">
+  <g id="f1">
+    <rect x="190" y="690" width="820" height="92" rx="46" fill="#fffdf8" stroke="url(#gold)" stroke-width="3"/>
+    <rect x="852" y="698" width="150" height="76" rx="38" fill="#4a2512"/>
+    <text x="927" y="728" text-anchor="middle" font-weight="700" font-size="22" fill="#f1d58e">تاريخ</text>
+    <text x="927" y="758" text-anchor="middle" font-weight="800" font-size="24" fill="#fff">الإنتاج</text>
+  </g>
+  <g id="f2">
+    <rect x="190" y="806" width="820" height="92" rx="46" fill="#fffdf8" stroke="url(#gold)" stroke-width="3"/>
+    <rect x="852" y="814" width="150" height="76" rx="38" fill="#4a2512"/>
+    <text x="927" y="844" text-anchor="middle" font-weight="700" font-size="22" fill="#f1d58e">تاريخ</text>
+    <text x="927" y="874" text-anchor="middle" font-weight="800" font-size="24" fill="#fff">الانتهاء</text>
+  </g>
+  <g id="slots" stroke="#a07a4a" stroke-width="2.5" stroke-linecap="round" fill="#b08a55" font-size="44" font-weight="500"></g>
+</g>
+
+<!-- bottom emblem: small palm -->
+<g id="palm" transform="translate(600 1000)"></g>
+</svg>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+// dotted ornaments on ring sides
+const rd=document.getElementById('ringDots');
+for(const ang of [180,0]){ // left & right
+  for(let i=-3;i<=3;i++){
+    const a=(ang+i*3.2)*Math.PI/180, r=547;
+    el('circle',{cx:600+r*Math.cos(a),cy:600+r*Math.sin(a),r:i==0?6:3.2},rd);
+  }
+}
+
+// palm frond generator
+function frond(parent,{x,y,len,angle,curve,leaf,color,opacity,flip=1}){
+  const g=el('g',{transform:`translate(${x} ${y}) rotate(${angle})`,opacity},parent);
+  const pt=t=>[t*len, flip*curve*Math.sin(Math.PI*t*0.9)*t];
+  let d='M0 0';for(let t=0.02;t<=1.001;t+=0.02){const[a,b]=pt(t);d+=` L${a.toFixed(1)} ${b.toFixed(1)}`}
+  el('path',{d,fill:'none',stroke:color,'stroke-width':3,'stroke-linecap':'round'},g);
+  const n=18;
+  for(let i=1;i<=n;i++){
+    const t=0.12+0.86*i/n,[px,py]=pt(t),[qx,qy]=pt(t+0.01);
+    const tang=Math.atan2(qy-py,qx-px)*180/Math.PI;
+    const L=leaf*(1-Math.pow((t-0.45)/0.6,2))*1.0+leaf*0.25;
+    for(const s of[-1,1]){
+      el('path',{d:`M0 0 Q ${L*0.45} ${s*L*0.22} ${L} ${s*L*0.42} Q ${L*0.5} ${s*L*0.05} 0 0Z`,
+        fill:color,transform:`translate(${px} ${py}) rotate(${tang+s*38})`},g);
+    }
+  }
+}
+const fr=document.getElementById('fronds');
+frond(fr,{x:210,y:470,len:300,angle:-62,curve:-40,leaf:70,color:'#8d9465',opacity:.55});
+frond(fr,{x:250,y:520,len:240,angle:-30,curve:-30,leaf:56,color:'#a7a978',opacity:.45});
+frond(fr,{x:990,y:470,len:300,angle:-118,curve:40,leaf:70,color:'#8d9465',opacity:.55});
+frond(fr,{x:950,y:520,len:240,angle:-150,curve:30,leaf:56,color:'#a7a978',opacity:.45});
+
+// date slots: __ / __ / ____
+const sl=document.getElementById('slots');
+for(const cy of[736,852]){
+  const segs=[[230,410],[455,605],[650,800]];
+  segs.forEach(([a,b],i)=>{el('line',{x1:a,y1:cy+20,x2:b,y2:cy+20},sl)});
+  for(const x of[432,628]){const t=el('text',{x,y:cy+24,'text-anchor':'middle',stroke:'none'},sl);t.textContent='/'}
+}
+
+// bottom palm emblem
+const p=document.getElementById('palm');
+el('path',{d:'M-6 0 Q -2 -36 -1 -66 L 3 -66 Q 3 -36 6 0Z',fill:'#7a4a1e'},p);
+const crown=[[-46,-52],[-40,-74],[-18,-88],[18,-88],[40,-74],[46,-52]];
+for(const[x,y]of crown){
+  el('path',{d:`M1 -68 Q ${x*0.55} ${-68+(y+68)*1.6-14} ${x} ${y}`,fill:'none',stroke:'#b8862f','stroke-width':5,'stroke-linecap':'round'},p);
+}
+[[-7,-58],[7,-58],[0,-54]].forEach(([cx,cy])=>el('ellipse',{cx,cy,rx:4.5,ry:6,fill:'#5a2e15'},p));
+el('line',{x1:-150,y1:0,x2:-30,y2:0,stroke:'#c9973f','stroke-width':2},p);
+el('line',{x1:30,y1:0,x2:150,y2:0,stroke:'#c9973f','stroke-width':2},p);
+el('path',{d:'M-30 0 Q 0 -8 30 0',fill:'none',stroke:'#c9973f','stroke-width':2},p);
+el('circle',{cx:-156,cy:0,r:3.5,fill:'#c9973f'},p);el('circle',{cx:156,cy:0,r:3.5,fill:'#c9973f'},p);
+</script>
+</body>
+</html>
